@@ -4,7 +4,7 @@
 # The server runs its TypeScript sources directly (Node 26 strips types), so
 # there is no server build step; only the web app is compiled.
 
-FROM node:26.13-slim AS base
+FROM node:26.14-slim AS base
 WORKDIR /app
 # Node 25 and later no longer ship corepack; pin pnpm to the lockfile's version.
 RUN npm install --global pnpm@9.15.0
@@ -29,7 +29,7 @@ COPY apps/server/package.json apps/server/
 COPY packages/core/package.json packages/core/
 RUN pnpm install --frozen-lockfile --prod --filter "@chalkline/server..."
 
-FROM node:26.13-slim AS runtime
+FROM node:26.14-slim AS runtime
 ENV NODE_ENV=production \
     PORT=4110 \
     HOST=0.0.0.0 \
